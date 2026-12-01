@@ -60,7 +60,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display
 .lv.boss{background:linear-gradient(180deg,#ffd6e6,#ff5c8a);box-shadow:0 4px 0 #a8244d;color:#3a0014}
 /* shop */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.item{border-radius:18px;background:rgba(255,255,255,.06);border:2px solid transparent;padding:8px 6px;cursor:pointer;font-weight:700;font-size:12px}
+.item{font-family:inherit;color:inherit;border-radius:18px;background:rgba(255,255,255,.06);border:2px solid transparent;padding:8px 6px;cursor:pointer;font-weight:700;font-size:12px}
 .item.eq{border-color:var(--acc)}
 .item canvas{width:100%;aspect-ratio:1;border-radius:12px;display:block;margin-bottom:6px;background:rgba(0,0,0,.25)}
 .price{display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;margin-top:3px}.price .coin{width:15px;height:15px}
@@ -108,6 +108,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display
 .cfly{position:fixed;left:0;top:0;z-index:31;pointer-events:none;width:24px;height:24px}
 .tut .how{line-height:1.6}
 @media (prefers-reduced-motion:reduce){.btn::after,.sparks,.logo{animation:none!important}}
+button:focus-visible{outline:3px solid #ffd86a;outline-offset:2px}
 </style></head><body>
 <script>/* ZG kit v2 — the shared game shell for all ten arcade games.
    Loop, input, audio (synth sfx + generative music), particles, and the whole meta game:
@@ -437,7 +438,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display
   }
   function shop() {
     const sk = G.skins || [];
-    const items = sk.map((s) => { const own = P.owned.includes(s.id), eq = P.skin === s.id; return `<div class="item ${eq ? 'eq' : ''}" data-a="skin:${s.id}"><canvas width="160" height="160" data-skin="${s.id}"></canvas>${s.name}<div class="price">${own ? (eq ? '✓ Equipped' : 'Owned') : `<span class="coin"></span>${s.price}`}</div></div>`; }).join('');
+    const items = sk.map((s) => { const own = P.owned.includes(s.id), eq = P.skin === s.id; return `<button type="button" class="item ${eq ? 'eq' : ''}" data-a="skin:${s.id}"><canvas width="160" height="160" data-skin="${s.id}"></canvas>${s.name}<div class="price">${own ? (eq ? '✓ Equipped' : 'Owned') : `<span class="coin"></span>${s.price}`}</div></button>`; }).join('');
     const N = window.GN || {};
     show(`${barHTML()}<div class="panel" style="margin-top:40px"><div class="ptitle">Shop</div><div class="grid">${items}</div>
       ${N.rewarded ? `<div style="height:12px"></div><button class="btn ad sm" data-a="freecoins">▶ Watch a video: +100 coins</button>` : ''}
@@ -954,7 +955,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display
   function pal() { return K.skin().pal || COL; }
 
   const game = {
-    key: 'match', title: 'Mbira<br>Match', subtitle: 'Match three · make music',
+    key: 'match', brand: 'STORYTAKEFLOW', title: 'Mbira<br>Match', subtitle: 'Match three · make music',
     worlds, endless: 'Time attack (60s)', skins: SKINS,
     missions: [{ stat: 'gems', text: 'Match {n} gems', n: [150, 300, 500] }, { stat: 'specials', text: 'Make {n} power-ups', n: [5, 10, 20] }],
     music: { bpm: 100, scale: 'penta', root: 220, drums: true },
@@ -1102,7 +1103,6 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display
       }
     },
   };
-  window.__zgDebug = () => ({ phase, score, time, moves, move: phase === 'idle' ? findMove() : null, bx, by, cell });
   window.__zgIcon = (c, S) => {
     const g0 = c.createLinearGradient(0, 0, 0, S); g0.addColorStop(0, '#3a1650'); g0.addColorStop(1, '#5e2462'); c.fillStyle = g0; c.fillRect(0, 0, S, S);
     for (let i = 0; i < 9; i++) { c.save(); c.translate(S / 2, -S * 0.08); c.rotate((i - 4) * 0.13); c.fillStyle = 'rgba(255,240,255,.16)'; rr(c, -S * 0.02, 0, S * 0.04, S * (0.36 + (4 - Math.abs(i - 4)) * 0.04), S * 0.02); c.fill(); c.restore(); }
